@@ -42,6 +42,9 @@ run "configure" cmake -S "$SRC/tarantool" -B "$SRC/build" -DCMAKE_BUILD_TYPE=Rel
 run "build" cmake --build "$SRC/build" --parallel "$(nproc)" --target tarantool
 # Tarn needs only the server binary: every module it uses is built in. (A
 # full `cmake --install` also wants the EmmyLua stubs, which are generated
-# only in ENABLE_DIST builds.)
+# only in ENABLE_DIST builds.) Tarantool's gdb extension goes beside it, for
+# the fibers of a process that stalls (tests/stall_evidence.py).
 run "install" install -D -m 0755 "$SRC/build/src/tarantool" "$PREFIX/bin/tarantool"
+run "install gdb extension" install -D -m 0644 "$SRC/tarantool/tools/tarantool-gdb.py" \
+  "$PREFIX/share/tarantool/tarantool-gdb.py"
 "$PREFIX/bin/tarantool" --version | head -2

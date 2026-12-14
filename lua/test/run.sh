@@ -25,6 +25,14 @@ if [ -z "${TEST:-}" ]; then
     r=${PIPESTATUS[0]}
     [ "$r" -ne 0 ] && rc=$r
   done
+  for control in barrier no-barrier; do
+    for stage in write recover; do
+      echo "storage test build_replay_test $control $stage" | tee -a "$WORK/test.out"
+      timeout 60 "$T" "$DIR/test/build_replay_test.lua" "$WORK/build-replay-$control" "$stage" "$control" 2>&1 | tee -a "$WORK/test.out"
+      r=${PIPESTATUS[0]}
+      [ "$r" -ne 0 ] && rc=$r
+    done
+  done
   for schedule in after-publish during-publish; do
     timeout 60 "$T" "$DIR/test/lazy_registry_test.lua" "$WORK/lazy-registry-$schedule" success "$schedule" 2>&1 | tee -a "$WORK/test.out"
     r=${PIPESTATUS[0]}

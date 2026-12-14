@@ -1864,6 +1864,13 @@ idempotent steps per shard (lua/tarn.lua "Schema changes"):
    it are confirmed. Writes to the shard's other tables go on, one in
    flight at a time, until the build ends. Engine changes create their
    shadow's indexes the same way, while the shadow is still empty.
+   A build that commits while a write waits for its quorum waits for room
+   in the queue. The write's CONFIRM releases it, but its row keeps the
+   flag to wait for the queue, so the leader's replay of its WAL holds the
+   build until a later CONFIRM. A later DDL on the same table written
+   before that CONFIRM would wait for the build for good (issue #331). So
+   each build ends with a synchronous write, which returns once confirmed:
+   its CONFIRM follows the build's row.
    On a cluster with replicated shards, a change that builds secondary
    indexes copies the table instead of building them in place (§2.11,
    issues #267 and #184): no replica then builds an index on a populated
@@ -3364,8 +3371,9 @@ serializable configurations of `tla/check.sh` with the final spec confirms
 | Bug_VinylAdmissionResetFullBurst | violates SharedBudget | 15 | 15 | 3 | 00s | 3 |
 | Bug_VinylAdmissionThrottleDecidedApply | violates DecidedApplyNotThrottled | 593 | 1078 | 6 | 00s | 6 |
 | Bug_VinylAdmissionThrottleExistingYes | violates ExistingYesStable | 54 | 70 | 4 | 00s | 4 |
-| Bug_VinylBuildBesidePending | violates IndexComplete | 290 | 376 | 6 | 00s | 6 |
-| Bug_VinylBuildDDLAheadOfConfirm | violates ReplicaApplies | 146 | 183 | 5 | 00s | 5 |
+| Bug_VinylBuildBesidePending | violates IndexComplete | 677 | 932 | 7 | 00s | 7 |
+| Bug_VinylBuildDDLAheadOfConfirm | violates ReplicaApplies | 147 | 184 | 5 | 01s | 5 |
+| Bug_VinylBuildNoBarrier | violates LeaderReplays | 1024 | 1486 | 8 | 00s | 8 |
 | ClockBootstrap | no errors | 23 | 65 | 9 | 00s |  |
 | ClusterBackup | no errors | 52164 | 255561 | 30 | 00s |  |
 | CompletionRetention | no errors | 672 | 720 | 25 | 00s |  |
@@ -3441,7 +3449,7 @@ serializable configurations of `tla/check.sh` with the final spec confirms
 | Recov_AckOnPrepare | no errors | 83195 | 475418 | 18 | 14s |  |
 | Recov_GC | no errors | 1136892 | 8123071 | 23 | 02min 26s |  |
 | ReplicatedBuildFence | no errors | 135018 | 406180 | 29 | 26s |  |
-| ReplicatedVinylBuild | no errors | 18694 | 28734 | 20 | 01s |  |
+| ReplicatedVinylBuild | no errors | 521929 | 799861 | 27 | 12s |  |
 | ShadowUnique | no errors | 877430 | 3339531 | 23 | 25s |  |
 | Skew | no errors | 12526098 | 130350710 | 30 | 25min 47s |  |
 | SkewFailover | no errors | 15518506 | 158998997 | 32 | 30min 08s |  |

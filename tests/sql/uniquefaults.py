@@ -45,6 +45,7 @@ import os
 from pathlib import Path
 import random
 import subprocess
+import sys
 import threading
 import time
 
@@ -171,12 +172,24 @@ def main():
             time.sleep(0.1)
         raise AssertionError(f"shard {group['id']} has no leader")
 
+    def stall_evidence(node):
+        """What a replica that never answered is doing (#331)."""
+        name = next(f"s{g['id']}.{g['replicas'].index(node) + 1}" for g in groups if node in g["replicas"])
+        print(f"{node} ({name}) never answered:", flush=True)
+        try:
+            pid = int((work / f"{name}.pid").read_text())
+        except (OSError, ValueError) as e:
+            print(f"  no pid: {e}", flush=True)
+            return
+        subprocess.run([sys.executable, str(ROOT / "tests/stall_evidence.py"), str(pid),
+                        "--log", str(work / f"{name}.log")], stdin=subprocess.DEVNULL, timeout=300, check=False)
+
     def settle(seconds=3, timeout=90):
         """Every replica answers and agrees on its shard's leader and term,
         for `seconds` in a row."""
-        deadline, since, last = time.monotonic() + timeout, None, None
+        deadline, since, last, silent = time.monotonic() + timeout, None, None, []
         while time.monotonic() < deadline:
-            view = []
+            view, silent = [], []
             for g in groups:
                 seen = set()
                 for node in g["replicas"]:
@@ -185,6 +198,7 @@ def main():
                         seen.add((e["leader"], e["term"]))
                     except Exception:  # down or starting
                         seen.add(None)
+                        silent.append(node)
                 view.append(sorted(seen, key=repr))
             agreed = all(len(v) == 1 and v[0] is not None and v[0][0] != 0 for v in view)
             now = time.monotonic()
@@ -194,7 +208,9 @@ def main():
                 return view
             last = view
             time.sleep(0.2)
-        raise AssertionError(f"the shards did not settle on their leaders: {last}")
+        for node in silent:
+            stall_evidence(node)
+        raise AssertionError(f"the shards did not settle on their leaders: {last}; never answered: {silent}")
 
     def hook(targets, action, name="engine_copy"):
         done = []

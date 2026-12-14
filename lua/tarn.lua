@@ -5865,6 +5865,23 @@ end
 -- Writes go on meanwhile, one in flight at a time. Builds may overlap: the
 -- last one to finish restores the limit.
 --
+-- That limit leaves a mark in the leader's own WAL that its next restart
+-- can stop at (issue #331). The build's DDL is asynchronous, and its row is
+-- flagged to wait for the synchronous transactions queued before it. With
+-- the queue full, it waits for room before it is written. The CONFIRM that
+-- makes room releases it as an ordinary transaction, but its row, encoded
+-- before it waited, keeps the flag and follows that CONFIRM in the WAL.
+-- Replaying the WAL, the leader honors the flag: the DDL waits in the queue
+-- for the next CONFIRM, ROLLBACK or PROMOTE row. A later DDL on the same
+-- space that comes first (the next index of the same table, say) waits for
+-- the earlier one to commit (alter_space_wait_not_being_altered in
+-- Tarantool's alter.cc), and the replay never goes on. So after each build
+-- the leader writes a synchronous transaction and waits until it is
+-- confirmed (M.build_barrier): its CONFIRM follows the build's row and
+-- commits it in the replay. Followers flag the rows they write themselves,
+-- by their own queue, and never keep a stale flag. (Other DDL that commits
+-- while a build holds the limit can get the stale flag too: issue #332.)
+--
 -- A replica set's followers apply each build in their applier, which
 -- acknowledges nothing until it ends (issue #267). (So an ALTER that only
 -- changes secondary indexes copies the table on a replicated cluster
@@ -5940,6 +5957,20 @@ function M.build_while_writable(sp, name, opts)
     box.commit()
     return res
 end
+-- A synchronous write that returns once it is confirmed: its CONFIRM row
+-- comes after every row the leader wrote before it (issue #331). One that
+-- is rolled back leaves no CONFIRM, so it is written again while the node
+-- is writable, up to the schema change's own timeout.
+function M.build_barrier()
+    local deadline = clock.monotonic() + SERIAL_SYNC.quorum_wait
+    while true do
+        local ok, err = pcall(box.atomic, {is_sync = true},
+                              function() box.space._tarn_meta:replace{'build_barrier'} end)
+        if ok then return end
+        if box.info.ro or clock.monotonic() >= deadline then error(err, 0) end
+        fiber.sleep(0.05)
+    end
+end
 local function build_native_index(sp, name, opts)
     if sp.engine ~= 'vinyl' or not (M.cfg.sync or sp.is_sync) then return sp:create_index(name, opts) end
     M.quorum_applied(SERIAL_SYNC.quorum_wait)
@@ -5959,8 +5990,10 @@ local function build_native_index(sp, name, opts)
         box.cfg{replication_synchro_timeout = timeout}
     end
     if not ok then error(res, 0) end
+    M.build_barrier()
     return res
 end
+M.build_native_index = build_native_index
 
 -- New indexes {id, name, unique, parts}, built under temporary names, but
 -- one that Tarantool may not alter in place (M.alter_unsafe) under its own

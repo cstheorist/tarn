@@ -1,14 +1,15 @@
-Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=37295 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
-TLC2 Version 2026.10.24.013619 (rev: 2ef2af8)
-Running breadth-first search Model-Checking with fp 104 and seed 6697122223747118593 with 1 worker on 2 cores with 2731MB heap and 64MB offheap memory [pid: 2183] (Linux 6.18.44-fc-v185 amd64, Ubuntu 21.0.12.1 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /tmp/claude-0/-home-claude/8aec7761-055c-5fdf-8c73-2965d21440fe/scratchpad/wt-model/tla/ReplicatedVinylBuild.tla
-Parsing file /tmp/tlc-2866100180672934530/Integers.tla (jar:file:/home/claude/tarn/tla/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
-Parsing file /tmp/tlc-2866100180672934530/Sequences.tla (jar:file:/home/claude/tarn/tla/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-2866100180672934530/FiniteSets.tla (jar:file:/home/claude/tarn/tla/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-2866100180672934530/_TLCTrace.tla (jar:file:/home/claude/tarn/tla/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-2866100180672934530/Naturals.tla (jar:file:/home/claude/tarn/tla/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-2866100180672934530/TLC.tla (jar:file:/home/claude/tarn/tla/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-2866100180672934530/TLCExt.tla (jar:file:/home/claude/tarn/tla/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=39709 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+TLC2 Version 2026.12.13.190036 (rev: 5b5eae3)
+Running breadth-first search Model-Checking with fp 68 and seed -370489045368482541 with 1 worker on 2 cores with 2731MB heap and 64MB offheap memory [pid: 19070] (Linux 6.18.44-fc-v1607 amd64, Ubuntu 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/claude/tarn/tla/ReplicatedVinylBuild.tla
+Parsing file /tmp/tlc-11693841849422510656/Integers.tla (jar:file:/home/claude/tarn/tla/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-11693841849422510656/Sequences.tla (jar:file:/home/claude/tarn/tla/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-11693841849422510656/FiniteSets.tla (jar:file:/home/claude/tarn/tla/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-11693841849422510656/_TLCTrace.tla (jar:file:/home/claude/tarn/tla/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-11693841849422510656/Naturals.tla (jar:file:/home/claude/tarn/tla/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-11693841849422510656/TLC.tla (jar:file:/home/claude/tarn/tla/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-11693841849422510656/TLCExt.tla (jar:file:/home/claude/tarn/tla/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
 Semantic processing of module Naturals
 Semantic processing of module Integers
 Semantic processing of module Sequences
@@ -20,60 +21,84 @@ Semantic processing of module ReplicatedVinylBuild
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module ReplicatedVinylBuild
-Starting... (2026-11-01 14:04:27)
+Starting... (2026-12-14 13:03:25)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-11-01 14:04:27.
+Finished computing initial states: 1 distinct state generated at 2026-12-14 13:03:25.
 Error: Invariant IndexComplete is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
-/\ wst = <<"idle", "idle", "idle", "idle">>
+/\ flag = FALSE
+/\ wst = (0 :> "idle" @@ 1 :> "idle" @@ 2 :> "idle" @@ 3 :> "idle" @@ 4 :> "idle")
 /\ pending = {}
 /\ index = -1
 /\ applied = 0
+/\ nextddl = FALSE
 /\ build = "none"
 /\ log = <<>>
 
-State 2: <Write(1) line 68, col 5 to line 75, col 44 of module ReplicatedVinylBuild>
-/\ wst = <<"logged", "idle", "idle", "idle">>
+State 2: <Write(1) line 95, col 5 to line 103, col 59 of module ReplicatedVinylBuild>
+/\ flag = FALSE
+/\ wst = (0 :> "idle" @@ 1 :> "logged" @@ 2 :> "idle" @@ 3 :> "idle" @@ 4 :> "idle")
 /\ pending = {}
 /\ index = -1
 /\ applied = 0
+/\ nextddl = FALSE
 /\ build = "none"
 /\ log = <<[t |-> "write", w |-> 1]>>
 
-State 3: <StartBuild line 89, col 5 to line 93, col 47 of module ReplicatedVinylBuild>
-/\ wst = <<"logged", "idle", "idle", "idle">>
+State 3: <StartBuild line 117, col 5 to line 121, col 62 of module ReplicatedVinylBuild>
+/\ flag = FALSE
+/\ wst = (0 :> "idle" @@ 1 :> "logged" @@ 2 :> "idle" @@ 3 :> "idle" @@ 4 :> "idle")
 /\ pending = {}
 /\ index = 0
 /\ applied = 0
+/\ nextddl = FALSE
 /\ build = "building"
 /\ log = <<[t |-> "write", w |-> 1]>>
 
-State 4: <Apply line 105, col 5 to line 112, col 43 of module ReplicatedVinylBuild>
-/\ wst = <<"logged", "idle", "idle", "idle">>
-/\ pending = {1}
+State 4: <CommitDDL line 127, col 5 to line 134, col 58 of module ReplicatedVinylBuild>
+/\ flag = TRUE
+/\ wst = (0 :> "idle" @@ 1 :> "logged" @@ 2 :> "idle" @@ 3 :> "idle" @@ 4 :> "idle")
+/\ pending = {}
 /\ index = 0
-/\ applied = 1
-/\ build = "building"
+/\ applied = 0
+/\ nextddl = FALSE
+/\ build = "committed"
 /\ log = <<[t |-> "write", w |-> 1]>>
 
-State 5: <Confirm line 79, col 5 to line 85, col 55 of module ReplicatedVinylBuild>
-/\ wst = <<"confirmed", "idle", "idle", "idle">>
+State 5: <Apply line 166, col 5 to line 173, col 58 of module ReplicatedVinylBuild>
+/\ flag = TRUE
+/\ wst = (0 :> "idle" @@ 1 :> "logged" @@ 2 :> "idle" @@ 3 :> "idle" @@ 4 :> "idle")
 /\ pending = {1}
 /\ index = 0
 /\ applied = 1
-/\ build = "building"
+/\ nextddl = FALSE
+/\ build = "committed"
+/\ log = <<[t |-> "write", w |-> 1]>>
+
+State 6: <Confirm line 107, col 5 to line 113, col 70 of module ReplicatedVinylBuild>
+/\ flag = TRUE
+/\ wst = (0 :> "idle" @@ 1 :> "confirmed" @@ 2 :> "idle" @@ 3 :> "idle" @@ 4 :> "idle")
+/\ pending = {1}
+/\ index = 0
+/\ applied = 1
+/\ nextddl = FALSE
+/\ build = "committed"
 /\ log = <<[t |-> "write", w |-> 1], [t |-> "confirm", w |-> 1]>>
 
-State 6: <LogDDL line 97, col 5 to line 101, col 49 of module ReplicatedVinylBuild>
-/\ wst = <<"confirmed", "idle", "idle", "idle">>
+State 7: <LogDDL line 139, col 5 to line 143, col 64 of module ReplicatedVinylBuild>
+/\ flag = TRUE
+/\ wst = (0 :> "idle" @@ 1 :> "confirmed" @@ 2 :> "idle" @@ 3 :> "idle" @@ 4 :> "idle")
 /\ pending = {1}
 /\ index = 0
 /\ applied = 1
+/\ nextddl = FALSE
 /\ build = "built"
-/\ log = <<[t |-> "write", w |-> 1], [t |-> "confirm", w |-> 1], [t |-> "ddl"]>>
+/\ log = << [t |-> "write", w |-> 1],
+   [t |-> "confirm", w |-> 1],
+   [flag |-> TRUE, t |-> "ddl"] >>
 
-376 states generated, 290 distinct states found, 169 states left on queue.
-The depth of the complete state graph search is 6.
-Finished in 00s at (2026-11-01 14:04:27)
-Trace exploration spec path: ./ReplicatedVinylBuild_TTrace_1793559866.tla
+932 states generated, 677 distinct states found, 370 states left on queue.
+The depth of the complete state graph search is 7.
+Finished in 00s at (2026-12-14 13:03:26)
+Trace exploration spec path: ./ReplicatedVinylBuild_TTrace_1797271405.tla
