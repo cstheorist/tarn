@@ -60,3 +60,24 @@ ten maintained directly). Explicit check arguments override the default.
   and columns (`t`, `tenant_id`, `created_at`), and workloads described by
   their shape (rows per key prefix, selectivity), not by an application's
   schema or benchmark.
+
+## Working the issue queue
+
+Several agent sessions may work these issues at once, often unattended, and
+a session's workspace can be reclaimed between turns.
+
+- Take one issue at a time, after reading its latest comments: another
+  session may have it. Comment when you take it, when its PR opens and when
+  it merges, so every session can see who is working on what.
+- Keep what another session would need in GitHub (issue comments, branches,
+  PRs), not only in a scratch directory. Before you stop with work in
+  flight, say on the issue what is done and what is next.
+- Leave branches and PRs you didn't open alone unless asked.
+- Squash-merge a PR only when CI is green for its exact head commit, titled
+  `<PR title> (#N)` and without `Fixes` keywords; then close the issue with
+  a comment.
+- Never cancel a run on `main` (#221). When a run fails, record its
+  signature and run link in #221 before rerunning it, and rerun it once.
+- For a problem in Tarantool or another project, draft the report (a
+  reproduction and the source lines it rests on) and leave filing it to the
+  repository owner.
