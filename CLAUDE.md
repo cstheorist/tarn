@@ -21,8 +21,8 @@ tests/ddlfaults.sh                         # CREATE / DROP / TRUNCATE when a sha
 tla/check.sh                               # needs tla/tla2tools.jar
 ```
 
-The formal registry has 402 default configurations, including 312 expected
-broken/tradeoff outcomes, and 415 total configurations (405 generated and
+The formal registry has 403 default configurations, including 313 expected
+broken/tradeoff outcomes, and 416 total configurations (406 generated and
 ten maintained directly). Explicit check arguments override the default.
 
 ## Rules of the road

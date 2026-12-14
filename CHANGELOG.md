@@ -214,6 +214,23 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A shard leader that built a vinyl index no longer hangs when it next
+  restarts ([#331](https://github.com/cstheorist/tarn/issues/331)). While
+  it builds, the leader lets one synchronous transaction into the queue at
+  a time (#254). A build that committed while a write waited for its quorum
+  waited for room, and the write's CONFIRM released it, but its row kept
+  the flag to wait for the queue and was written after that CONFIRM.
+  Replaying its WAL, the leader held the build in the queue until the next
+  CONFIRM, and a later DDL on the same table written before that (its next
+  index, say) waited for it for good: `box.cfg` never returned, on any
+  restart until a checkpoint covered that part of the WAL. Each build now
+  ends with a synchronous write that returns once it is confirmed, whose
+  CONFIRM commits the build in the replay. `lua/test/build_replay_test.lua`
+  restarts on such a WAL, with a control that hangs without the write, and
+  `tla/ReplicatedVinylBuild.tla` replays the leader's log (`LeaderReplays`),
+  with a control without the write (`BugNoBuildBarrier`). Followers write
+  their own flags and were not affected.
+
 - A statement on a table that an `ALTER TABLE ... RENAME TO` renames now
   fails with 1146 once the old name is gone, as in MySQL, rather than with
   1412 ([#221](https://github.com/cstheorist/tarn/issues/221)). An
